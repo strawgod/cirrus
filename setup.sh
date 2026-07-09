@@ -48,6 +48,13 @@ curl -fsSL "$GITHUB_RAW/.bashrc" -o "$HOME/.bashrc"
 mkdir -p "$HOME/.config/fastfetch"
 curl -fsSL "$GITHUB_RAW/fastfetch/config.jsonc" -o "$HOME/.config/fastfetch/config.jsonc"
 
+echo "--> Pulling custom animation script..."
+mkdir -p "$HOME/.local/bin"
+
+# Download the python animation script
+curl -fsSL "$GITHUB_RAW/fastfetch/lake.py" -o "$HOME/.local/bin/lake.py"
+chmod +x "$HOME/.local/bin/lake.py"
+
 echo "--> Securing firewall..."
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
